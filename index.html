@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Taskboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">My Taskboard</div>
+    <nav id="nav">
+      <a href="#/calendar" data-r="calendar">Calendar</a>
+      <a href="#/day" data-r="day">Daily Tasks</a>
+      <a href="#/performance" data-r="performance">Performance Analysis</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <button class="link" id="exportBtn">Export backup</button>
+    <button class="link" id="importBtn">Import backup</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+    <span class="muted">Data is stored in this browser only.</span>
+  </footer>
+
+  <div id="toasts"></div>
+
+  <dialog id="dlg">
+    <form id="form" autocomplete="off">
+      <h2 id="dlgTitle">New task</h2>
+      <label>Title
+        <input id="fTitle" required maxlength="120">
+      </label>
+      <label>Notes (optional)
+        <textarea id="fNotes" rows="2"></textarea>
+      </label>
+      <div class="row">
+        <label>Date
+          <input type="date" id="fDate" required>
+        </label>
+        <label>Status
+          <select id="fStatus">
+            <option value="ready">Ready</option>
+            <option value="progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Time spent
+          <input type="number" id="fSpent" min="0" step="any" placeholder="0">
+        </label>
+        <label>Unit
+          <select id="fUnit">
+            <option value="min">minutes</option>
+            <option value="hr">hours</option>
+          </select>
+        </label>
+      </div>
+      <label>Reminder (optional)
+        <input type="datetime-local" id="fReminder">
+      </label>
+      <div class="actions">
+        <button type="button" class="danger" id="fDelete" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="fCancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
